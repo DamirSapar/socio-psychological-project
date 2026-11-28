@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: fastapi_app
+    ports:
+      - "8000:8000"
+    # Подтягиваем переменные из локального файла .env
+    env_file:
+      - .env
+    # Монтируем папку (опционально, для горячей перезагрузки при разработке)
+    volumes:
+      - .:/app
+    restart: always
